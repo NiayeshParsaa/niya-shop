@@ -4,14 +4,15 @@ type TProductItem = IProduct
 
 function ProductItem({ title, price, description, image }: TProductItem) {
     return (
-        <div className="shadow border rounded pb-2">
-            <img className="rounded-t" src={image} alt="pic" />
-            <div className="flex justify-between  px-4 mt-2">
-                <h3 className="line-clamp-1 font-bold w-52">{title}</h3>
-                <span className="font-bold">{price}$</span>
+        <div className="shadow border rounded pb-2 h-full">
+            <img className="w-full h-36 md:h-48 lg:h-56
+            object-contain p-4 rounded-t" src={image} alt="pic" />
+            <div dir="rtl" className="flex justify-between gap-2 px-2 mt-2">
+                <h3 className="line-clamp-2 font-bold min-w-0 text-sm md:text-base min-h-10">{title}</h3>
+                <span dir="ltr" className="font-bold shrink-0 text-sm md:text-base">{price}$</span>
             </div>
             <div className="px-4 mt-1">
-                <p className="line-clamp-2 text-left text-gray-500">{description}</p>
+                <p className="line-clamp-2 text-right text-gray-500 text-sm lg:text-base min-h-10">{description}</p>
             </div>
         </div>
     );

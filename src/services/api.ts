@@ -1,30 +1,15 @@
 import axios from "axios";
 
-const client = axios.create({
-    baseURL: "http://localhost:8001"
-})
-
 export async function getProducts() {
-    const { data } = await client("/products")
+    const { data } = await axios.get("/db.json")
 
-    return data;
+    return data.products;
 }
 
 export async function getProduct(id: string | number) {
-    const { data } = await client(`/products/${id}`)
+    const products = await getProducts();
 
-    return data;
-}
-
-export async function login(username:string, password:string) {
-    const { data } = await client({
-        method:"POST",
-        url:"/login",
-        data: {
-            username,
-            password,
-        },
-    });
-
-    return data;
+    return products.find((product: { id: string | number }) =>
+        String(product.id) === String(id)
+    );
 }

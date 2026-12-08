@@ -1,0 +1,64 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "title": "کوله پشتی سفید",
+      "price": 29.99,
+      "description": "کوله پشتی سفید با طراحی ساده و شیک، مناسب استفاده روزمره، دانشگاه و گردش.",
+      "category": "accessories",
+      "image": "/images/backpack.webp",
+      "rating": {
+        "rate": 4.5,
+        "count": 120
+      }
+    },
+    {
+      "id": "2",
+      "title": "تیشرت اسپرت مردانه",
+      "price": 22.30,
+      "description": "تیشرت مردانه با طراحی اسپرت و راحت، مناسب استفاده روزمره و استایل کژوال.",
+      "category": "men's clothing",
+      "image": "/images/t-shirt.webp",
+      "rating": {
+        "rate": 4.1,
+        "count": 259
+      }
+    },
+    {
+      "id": "3",
+      "title": "پیراهن چهارخانه مردانه",
+      "price": 35.99,
+      "description": "پیراهن چهارخانه مردانه با طراحی جذاب، مناسب استایل روزمره و نیمه رسمی.",
+      "category": "men's clothing",
+      "image": "/images/shirt.webp",
+      "rating": {
+        "rate": 4.7,
+        "count": 150
+      }
+    },
+    {
+      "id": "4",
+      "title": "کفش اسپرت مردانه",
+      "price": 65.99,
+      "description": "کفش اسپرت با طراحی مدرن، مناسب پیاده روی و تکمیل استایل روزمره.",
+      "category": "men's shoes",
+      "image": "/images/shoes.webp",
+      "rating": {
+        "rate": 4.8,
+        "count": 230
+      }
+    },
+    {
+      "id": "5",
+      "title": "کیف دستی زنانه مشکی",
+      "price": 45.99,
+      "description": "کیف دستی مشکی با طراحی شیک و کاربردی، مناسب استفاده روزمره و مهمانی.",
+      "category": "women's bags",
+      "image": "/images/bag.webp",
+      "rating": {
+        "rate": 4.6,
+        "count": 145
+      }
+    }
+  ]
+}

@@ -1,5 +1,4 @@
 
-import React, { Children } from 'react';
 import { useShoppingCartContext } from '../../context/ShoppingCartContext';
 import { Navigate, Outlet,  } from 'react-router-dom';
 function PrivateRoute() {
@@ -10,5 +9,4 @@ function PrivateRoute() {
         
     )
 }
-
 export default PrivateRoute;

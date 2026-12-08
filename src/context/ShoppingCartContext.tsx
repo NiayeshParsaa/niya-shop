@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import { login } from "../services/api";
 import { useNavigate } from "react-router-dom";
 
 interface ShoppingCartProvider {
@@ -20,7 +19,7 @@ interface ShoppingCartContext {
     handleRemoveProduct: (id: number) => void;
     cartQty: number;
     isLogin: boolean;
-    handleLogin: (username:string,password:string) => void;
+    handleLogin: (username: string, password: string) => void;
     handleLogout: () => void;
 }
 
@@ -86,31 +85,27 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
 
     const navigate = useNavigate()
 
-    
-    const handleLogin = (username:string,password:string) => {
+        const handleLogin = (username: string, password: string) => {
+            if (!username.trim() || !password.trim()) return;
 
-        login(username,password).finally(()=>{
-
-            let token = "N2IxYjUzMzQtMDkwYi00ODE0LWIzYWQtOWI4YWRkOTlkYmI4OjY0YWMxYTc4LWJmMzEtNDQ1Zi04NDI3LTgzOGJiYjEyMWQwMg";
-            localStorage.setItem("token",token)
+            localStorage.setItem("token", "demo-login");
             setIsLogin(true);
-            navigate("/")
-        });
-    };
+            navigate("/");
+        };
 
-        const handleLogout = () => {
+    const handleLogout = () => {
         setIsLogin(false)
         navigate("/login")
         localStorage.removeItem("token")
     };
 
-    useEffect(()=>{
-      let token  = localStorage.getItem("token")
+    useEffect(() => {
+        let token = localStorage.getItem("token")
 
-      if (token){
-       setIsLogin(true); 
-      }
-    },[]);
+        if (token) {
+            setIsLogin(true);
+        }
+    }, []);
 
 
     return (

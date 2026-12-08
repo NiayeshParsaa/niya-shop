@@ -1,4 +1,4 @@
-import React, { useState, type ChangeEventHandler } from 'react'
+import React, { useState} from 'react'
 import Container from '../../components/container/Container'
 import { useShoppingCartContext } from '../../context/ShoppingCartContext'
 import Button from '../../components/button/Button'
