@@ -3,7 +3,7 @@ import { useEffect, useState } from "react"
 
 export function useLocalStorage<T>(key:string, initialValue: T) {
     const[value, setValue]=useState<T>(()=>{
-    let localCart= localStorage.getItem("cartItems");
+    const localCart= localStorage.getItem(key);
 
     if(localCart != null){return JSON.parse(localCart);
     } else {

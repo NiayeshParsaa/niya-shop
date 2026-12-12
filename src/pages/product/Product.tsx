@@ -12,19 +12,16 @@ function Product() {
     const params = useParams<{ id: string }>();
 
     const { handleDecreaseProductQty,
-         handleIncreaseProductQty,
-          cartItems, getProductQty,
-           handleRemoveProduct 
-        } = useShoppingCartContext();
+        handleIncreaseProductQty,
+        getProductQty,
+        handleRemoveProduct
+    } = useShoppingCartContext();
 
     useEffect(() => {
         getProduct(params.id as string).then((data) => {
             setProduct(data);
         });
     }, []);
-
-    console.log(cartItems);
-
 
     return (
         <div>
@@ -33,14 +30,13 @@ function Product() {
                     <div className="col-span-10 p-4">
                         <h1 className="text-right">{product?.title}</h1>
                         <div>
-                            <p className="text-right">{product?.price}</p>
-                            <p className="text-right">{product?.description}</p>
+                            <p className="text-right">{product?.price}$</p>
+                            <p dir="rtl" className="text-right">{product?.description}</p>
                         </div>
                     </div>
 
                     <div className=" col-span-2 p-4 bg-sky-200">
                         <img className="rounded" src={product?.image} alt="" />
-
 
                         {
                             getProductQty(parseInt(params.id as string)) === 0 ? (
@@ -72,7 +68,6 @@ function Product() {
                                         <span className='flex justify-center items-center'>{getProductQty(parseInt(params.id as string))}</span>
 
                                         <Button
-
                                             className="mt-2 w-full"
                                             variant="primary"
                                             onClick={() => {
@@ -96,13 +91,6 @@ function Product() {
                                 </>
 
                             )}
-
-
-
-
-
-
-
 
                     </div>
                 </div>

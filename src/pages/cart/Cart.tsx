@@ -9,7 +9,7 @@ function Cart() {
     return (
         <div>
             <Container>
-                <div className="">
+                <div>
 
                     {
                         cartItems.map(item => (
@@ -17,7 +17,6 @@ function Cart() {
                             <CartItem {...item} />
                         ))
                     }
-
 
                 </div>
 
@@ -36,4 +35,4 @@ function Cart() {
     );
 }
 
-export default Cart
+export default Cart;

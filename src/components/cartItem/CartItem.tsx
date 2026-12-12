@@ -10,7 +10,6 @@ interface ICartItem {
     qty: number;
 }
 
-
 function CartItem({ id, qty }: ICartItem) {
     const [product, setProduct] = useState<IProduct>();
 
@@ -25,8 +24,7 @@ function CartItem({ id, qty }: ICartItem) {
         getProduct(id).then((data) => {
             setProduct(data);
         });
-    })
-
+     },[id]);
 
     return (
         <div className="flex flex-row-reverse mt-4 border-b pb-2" >
